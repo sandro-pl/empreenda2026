@@ -1,0 +1,1353 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <meta name="description" content="Laboratório interativo para construir o Plano Empreendedor da 19ª edição do Empreenda Senac com apoio responsável da IA.">
+  <title>Laboratório do Plano Empreendedor 2026 — Senac</title>
+  <style>
+    :root {
+      --blue:#171717;
+      --blue-deep:#000000;
+      --blue-night:#090909;
+      --blue-light:#d4d4d8;
+      --orange:#ff2b8a;
+      --orange-deep:#b0005f;
+      --paper:#f7f7f8;
+      --warm:#fff0f7;
+      --white:#fff;
+      --ink:#171717;
+      --muted:#606066;
+      --line:#d7d7dc;
+      --green:#16866f;
+      --shadow:14px 16px 0 rgba(0,0,0,.22);
+      --radius:22px;
+      --content:1180px;
+    }
+
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body {
+      margin:0;
+      color:var(--ink);
+      background:
+        radial-gradient(circle at 92% 1%,rgba(255,43,138,.2),transparent 22rem),
+        linear-gradient(150deg,#f0f0f2 0,#f7f7f8 34%,#fff0f7 100%);
+      font-family:"Segoe UI",Arial,sans-serif;
+      line-height:1.55;
+    }
+    button,a { -webkit-tap-highlight-color:transparent; }
+    button { font:inherit; }
+    a { color:inherit; }
+    :focus-visible { outline:4px solid var(--orange); outline-offset:4px; }
+    .skip-link {
+      position:fixed;left:16px;top:-80px;z-index:1000;padding:12px 18px;
+      color:#fff;background:var(--blue-night);font-weight:800;text-decoration:none;
+    }
+    .skip-link:focus { top:16px; }
+
+    .progress-shell {
+      position:fixed;inset:0 0 auto;z-index:100;
+      height:8px;background:rgba(255,255,255,.42);backdrop-filter:blur(12px);
+    }
+    .progress-bar {
+      display:block;width:0;height:100%;background:linear-gradient(90deg,var(--orange),#ff90c5);
+      box-shadow:0 0 18px rgba(255,43,138,.6);transition:width .35s ease;
+    }
+
+    .hero {
+      position:relative;isolation:isolate;min-height:88vh;display:grid;align-items:center;
+      padding:96px max(24px,calc((100vw - var(--content))/2)) 84px;overflow:hidden;
+      color:#fff;background:
+        linear-gradient(145deg,transparent 0 61%,rgba(255,43,138,.9) 61% 63%,transparent 63%),
+        linear-gradient(28deg,rgba(255,255,255,.07) 0 20%,transparent 20%),
+        linear-gradient(135deg,#2b2b2b,#161616 62%,#000000);
+      box-shadow:inset 22px 0 0 var(--orange);
+    }
+    .hero::after {
+      content:"";position:absolute;right:-8rem;top:6rem;z-index:-1;width:30rem;height:30rem;
+      border:5px dashed rgba(255,255,255,.26);transform:rotate(14deg);
+      box-shadow:30px 30px 0 rgba(255,43,138,.14);
+    }
+    .hero-inner { max-width:980px; }
+    .eyebrow {
+      display:inline-flex;align-items:center;gap:10px;margin:0 0 28px;padding:8px 14px;
+      color:var(--blue-night);background:var(--orange);font-size:.78rem;font-weight:900;
+      letter-spacing:.13em;text-transform:uppercase;transform:rotate(-1deg);
+    }
+    .eyebrow::before { content:"";width:9px;height:9px;background:var(--blue-night);border-radius:50%; }
+    h1,h2,h3,h4 { margin-top:0;font-family:"Arial Black","Segoe UI",sans-serif;letter-spacing:-.045em;line-height:1.02; }
+    .hero h1 { max-width:880px;margin-bottom:26px;font-size:clamp(3.4rem,8vw,7.2rem);text-transform:uppercase;text-shadow:0 7px 0 rgba(0,0,0,.32); }
+    .hero h1 span { color:var(--orange); }
+    .hero .lead { max-width:780px;margin:0;font-size:clamp(1.15rem,2vw,1.55rem);color:#e8e8eb; }
+    .hero-actions { display:flex;flex-wrap:wrap;gap:14px;margin-top:36px; }
+    .primary-link,.secondary-link {
+      display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:13px 20px;
+      border:3px solid #fff;font-weight:900;text-decoration:none;text-transform:uppercase;
+      letter-spacing:.04em;transition:transform .2s,box-shadow .2s,background .2s;
+    }
+    .primary-link { color:var(--blue-night);background:var(--orange);border-color:var(--orange);box-shadow:8px 9px 0 rgba(0,0,0,.46); }
+    .secondary-link { color:#fff;background:transparent; }
+    .primary-link:hover,.secondary-link:hover { transform:translateY(-3px); }
+    .hero-note { margin-top:38px;color:var(--blue-light);font-size:.95rem; }
+
+    .rail {
+      position:sticky;top:8px;z-index:50;color:#fff;background:rgba(0,0,0,.96);
+      border-bottom:4px solid var(--orange);backdrop-filter:blur(14px);
+    }
+    .rail-inner {
+      width:min(var(--content),calc(100% - 32px));margin:auto;display:flex;align-items:center;
+      justify-content:space-between;gap:20px;min-height:64px;
+    }
+    .rail strong { font-size:.86rem;text-transform:uppercase;letter-spacing:.08em; }
+    .rail nav { display:flex;gap:6px;overflow-x:auto;scrollbar-width:none; }
+    .rail nav::-webkit-scrollbar { display:none; }
+    .rail a { white-space:nowrap;padding:8px 11px;color:#e8e8eb;text-decoration:none;font-size:.88rem;font-weight:700; }
+    .rail a:hover { color:var(--orange); }
+    .score { white-space:nowrap;color:var(--orange);font-weight:900; }
+
+    main { width:min(var(--content),calc(100% - 32px));margin:auto;padding:72px 0 100px; }
+    .intro-grid { display:grid;grid-template-columns:1.25fr .75fr;gap:28px;align-items:stretch;margin-bottom:70px; }
+    .intro-card,.launch-card {
+      position:relative;padding:36px;background:#fff;border:5px solid var(--blue);box-shadow:var(--shadow);
+    }
+    .intro-card::before { content:"COMECE AQUI";position:absolute;right:22px;top:-18px;padding:7px 12px;color:#fff;background:var(--orange-deep);font-size:.72rem;font-weight:900;letter-spacing:.12em;transform:rotate(2deg); }
+    .intro-card h2 { max-width:600px;margin-bottom:16px;font-size:clamp(2rem,4vw,3.8rem);text-transform:uppercase; }
+    .intro-card p { max-width:670px;margin-bottom:0;color:var(--muted);font-size:1.08rem; }
+    .launch-card { display:flex;flex-direction:column;justify-content:space-between;color:#fff;background:var(--blue-deep);border-color:#fff;box-shadow:14px 16px 0 var(--orange); }
+    .launch-card .launch-number { color:var(--orange);font:900 4.8rem/1 "Arial Black",sans-serif; }
+    .launch-card h3 { margin:14px 0;font-size:1.7rem;text-transform:uppercase; }
+    .launch-card p { color:#e8e8eb; }
+    .launch-card a { align-self:flex-start;color:var(--orange);font-weight:900;text-underline-offset:5px; }
+
+    .notebook {
+      position:relative;margin:76px 0 110px;padding:0 0 38px;background:#fff;
+      border:5px solid var(--blue);box-shadow:20px 22px 0 var(--orange);
+    }
+    .notebook.alt { border-color:var(--orange-deep);box-shadow:20px 22px 0 var(--blue); }
+    .notebook-head {
+      display:grid;grid-template-columns:auto 1fr auto;gap:24px;align-items:center;padding:34px 38px;
+      color:#fff;background:linear-gradient(135deg,var(--blue),var(--blue-deep));
+    }
+    .notebook.alt .notebook-head { background:linear-gradient(135deg,var(--orange-deep),#72003d); }
+    .notebook-number {
+      display:grid;place-items:center;width:88px;height:88px;color:var(--blue-night);background:var(--orange);
+      border:4px solid #fff;font:900 2.8rem/1 "Arial Black",sans-serif;transform:rotate(-3deg);
+    }
+    .notebook.alt .notebook-number { color:#fff;background:var(--blue); }
+    .notebook-head h2 { margin:0 0 8px;font-size:clamp(2rem,4vw,3.7rem);text-transform:uppercase; }
+    .notebook-head p { max-width:680px;margin:0;color:#e8e8eb; }
+    .complete-badge { padding:9px 13px;border:2px solid rgba(255,255,255,.5);font-size:.75rem;font-weight:900;letter-spacing:.1em;text-transform:uppercase;opacity:.56;transform:rotate(2deg); }
+    .notebook.completed .complete-badge { color:var(--blue-night);background:var(--orange);border-color:var(--orange);opacity:1; }
+    .notebook.alt.completed .complete-badge { color:#fff;background:var(--blue);border-color:var(--blue-light); }
+
+    .steps { display:grid;gap:22px;padding:34px 38px 0; }
+    .step {
+      display:grid;grid-template-columns:64px 1fr;gap:22px;padding:28px;background:var(--paper);
+      border-left:10px solid var(--line);transition:border-color .25s,transform .25s,background .25s;
+    }
+    .step:hover { transform:translateX(4px); }
+    .step.done { border-left-color:var(--green);background:#effaf7; }
+    .check {
+      display:grid;place-items:center;width:54px;height:54px;padding:0;color:var(--blue);
+      background:#fff;border:3px solid var(--blue);border-radius:50%;font-weight:900;cursor:pointer;
+      transition:transform .2s,background .2s,color .2s;
+    }
+    .check:hover { transform:scale(1.08) rotate(-4deg); }
+    .step.done .check { color:#fff;background:var(--green);border-color:var(--green); }
+    .check .done-mark { display:none;font-size:1.45rem; }
+    .step.done .check .done-mark { display:block; }
+    .step.done .check .step-mark { display:none; }
+    .step-body h3 { margin:2px 0 10px;font-size:1.55rem; }
+    .step-body>p { max-width:820px;color:var(--muted); }
+
+    .copy-panel { margin:22px 0 10px;border:3px solid var(--blue);background:#fff; }
+    .copy-panel.orange { border-color:var(--orange-deep); }
+    .copy-top { display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 14px;color:#fff;background:var(--blue-deep); }
+    .copy-panel.orange .copy-top { background:var(--orange-deep); }
+    .copy-top span { font-size:.76rem;font-weight:900;letter-spacing:.1em;text-transform:uppercase; }
+    .copy-button {
+      display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:8px 12px;color:var(--blue-night);
+      background:var(--orange);border:0;font-size:.82rem;font-weight:900;cursor:pointer;text-transform:uppercase;
+      transition:transform .2s,background .2s;
+    }
+    .copy-button:hover { transform:translateY(-2px);background:#ff68ae; }
+    .copy-button.copied { color:#fff;background:var(--green); }
+    pre {
+      max-height:430px;margin:0;padding:22px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;
+      color:#242424;background:#fff;font:500 .93rem/1.65 Consolas,"Courier New",monospace;
+    }
+    .source-list { list-style:none;margin:0;padding:14px 18px;background:#fff; }
+    .source-list li { display:grid;grid-template-columns:26px 1fr;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere; }
+    .source-list li:last-child { border-bottom:0; }
+    .source-list li::before { content:"↗";color:var(--orange-deep);font-weight:900; }
+    .source-list a { color:var(--blue);text-decoration-thickness:2px;text-underline-offset:4px; }
+    .source-list a:hover { color:var(--orange-deep); }
+
+    .tabs { margin-top:22px; }
+    .tab-list { display:flex;flex-wrap:wrap;gap:8px;margin-bottom:0; }
+    .tab-button {
+      padding:11px 15px;color:var(--blue);background:#f1f1f3;border:2px solid var(--blue);
+      font-weight:900;cursor:pointer;
+    }
+    .tab-button[aria-selected="true"] { color:#fff;background:var(--blue); }
+    .tab-panel { display:none;border-top:6px solid var(--blue); }
+    .tab-panel.active { display:block; }
+
+    .tip {
+      position:relative;margin:24px 0 0;padding:19px 22px 19px 58px;color:#660035;background:var(--warm);
+      border-left:7px solid var(--orange);font-weight:650;
+    }
+    .tip::before { content:"!";position:absolute;left:19px;top:16px;display:grid;place-items:center;width:27px;height:27px;color:#fff;background:var(--orange-deep);font-weight:900; }
+
+    .official-strip { display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:32px 0 0; }
+    .official-stat { padding:20px;color:#fff;background:var(--blue-deep);border-top:8px solid var(--orange); }
+    .official-stat b { display:block;color:var(--orange);font:900 2rem/1 "Arial Black",sans-serif; }
+    .official-stat span { display:block;margin-top:8px;color:#e8e8eb;font-size:.88rem; }
+    .source-files { display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px; }
+    .source-file { display:flex;flex-direction:column;justify-content:space-between;min-height:180px;padding:22px;color:#fff;background:linear-gradient(135deg,var(--blue),var(--blue-deep));border:4px solid #fff;box-shadow:8px 9px 0 var(--orange); }
+    .source-file b { display:block;font-size:1.12rem; }
+    .source-file span { display:block;margin:8px 0 18px;color:#e8e8eb;font-size:.9rem; }
+    .source-file a { align-self:flex-start;padding:9px 12px;color:var(--blue-night);background:var(--orange);font-size:.78rem;font-weight:900;text-decoration:none;text-transform:uppercase; }
+    .guardrail { margin:24px 0 0;padding:24px;color:#fff;background:#72003d;border-left:10px solid var(--orange); }
+    .guardrail b { display:block;margin-bottom:8px;text-transform:uppercase; }
+    .stage { scroll-margin-top:90px;margin:76px 0;padding:0 0 32px;background:#fff;border:5px solid var(--blue);box-shadow:16px 18px 0 var(--orange); }
+    .stage:nth-of-type(even) { border-color:var(--orange-deep);box-shadow:16px 18px 0 var(--blue); }
+    .stage-head { display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center;padding:28px 32px;color:#fff;background:linear-gradient(135deg,var(--blue),var(--blue-deep)); }
+    .stage:nth-of-type(even) .stage-head { background:linear-gradient(135deg,var(--orange-deep),#72003d); }
+    .stage-number { display:grid;place-items:center;width:72px;height:72px;color:var(--blue-night);background:var(--orange);border:4px solid #fff;font:900 2rem/1 "Arial Black",sans-serif;transform:rotate(-3deg); }
+    .stage-head h2 { margin:0 0 7px;font-size:clamp(1.8rem,4vw,3.2rem);text-transform:uppercase; }
+    .stage-head p { margin:0;color:#e8e8eb; }
+    .stage-body { padding:28px 32px 0; }
+    .stage-check { display:flex;align-items:center;gap:14px;margin:0 0 22px;padding:14px 16px;background:var(--paper);border-left:7px solid var(--line); }
+    .stage-check.done { background:#effaf7;border-left-color:var(--green); }
+    .stage-check .check { flex:none;width:44px;height:44px; }
+    .stage-check strong { display:block; }
+    .stage-check span { color:var(--muted);font-size:.88rem; }
+    .phase-help { position:relative;margin:0 0 24px;padding:20px 22px 20px 70px;color:var(--ink);background:linear-gradient(120deg,#f2f2f4,#fff);border:3px solid var(--blue); }
+    .phase-help::before { content:"→";position:absolute;left:20px;top:20px;display:grid;place-items:center;width:34px;height:34px;color:var(--blue-night);background:var(--orange);font-size:1.35rem;font-weight:900; }
+    .phase-help strong { display:block;margin-bottom:6px;color:var(--blue);font-size:.82rem;letter-spacing:.1em;text-transform:uppercase; }
+    .phase-help p { margin:0;color:var(--muted);font-size:.96rem; }
+    .prompt-menu { display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px; }
+    .prompt-tab { padding:10px 13px;color:var(--blue);background:#f1f1f3;border:2px solid var(--blue);font-weight:900;cursor:pointer; }
+    .prompt-tab[aria-selected="true"] { color:#fff;background:var(--blue); }
+    .prompt-view { display:none; }
+    .prompt-view.active { display:block; }
+    .prompt-note { margin:0 0 14px;color:var(--muted); }
+    .deliverables { display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px; }
+    .deliverable { padding:22px;color:var(--ink);background:var(--paper);border-top:9px solid var(--orange); }
+    .deliverable b { display:block;color:var(--orange-deep);font:900 2rem/1 "Arial Black",sans-serif; }
+    .deliverable h3 { margin:12px 0 8px;color:var(--ink);font-size:1.25rem;text-transform:uppercase; }
+    .deliverable p { margin:0;color:var(--muted);font-size:.92rem; }
+    .rule-grid { display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px; }
+    .rule-card { padding:18px;background:var(--paper);border-left:7px solid var(--blue); }
+    .rule-card.danger { background:#fff0f7;border-left-color:var(--orange-deep); }
+    .rule-card b { display:block;margin-bottom:6px;color:var(--orange-deep);text-transform:uppercase; }
+    .rule-card p { margin:0;color:var(--muted);font-size:.9rem; }
+
+    .challenge {
+      position:relative;isolation:isolate;margin:110px 0 48px;padding:54px;color:#fff;overflow:hidden;
+      background:
+        linear-gradient(145deg,transparent 0 68%,rgba(255,43,138,.95) 68% 70%,transparent 70%),
+        linear-gradient(135deg,#171717,#000000 70%,#090909);
+      border:5px solid #fff;box-shadow:22px 24px 0 var(--orange);
+    }
+    .challenge::after { content:"+";position:absolute;right:4%;top:-18%;z-index:-1;color:rgba(255,255,255,.06);font:900 23rem/1 Arial,sans-serif; }
+    .challenge-label { display:inline-block;margin-bottom:24px;padding:8px 14px;color:var(--blue-night);background:var(--orange);font-size:.77rem;font-weight:900;letter-spacing:.13em;text-transform:uppercase;transform:rotate(-1deg); }
+    .challenge h2 { max-width:780px;margin-bottom:18px;font-size:clamp(2.8rem,6vw,5.6rem);text-transform:uppercase; }
+    .challenge>p { max-width:820px;color:#e8e8eb;font-size:1.18rem; }
+    .challenge-grid { display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:34px; }
+    .challenge-card { min-height:210px;padding:24px;color:var(--ink);background:var(--paper);border-top:10px solid var(--orange);box-shadow:9px 11px 0 rgba(0,0,0,.36);transition:transform .2s; }
+    .challenge-card:hover { transform:translateY(-5px) rotate(-.4deg); }
+    .challenge-card .n { color:var(--orange-deep);font:900 2.2rem/1 "Arial Black",sans-serif; }
+    .challenge-card h3 { margin:14px 0 9px;font-size:1.5rem; }
+    .challenge-card p { margin:0;color:var(--muted); }
+
+    footer { padding:55px 24px 74px;text-align:center;color:#e8e8eb;background:var(--blue-night);border-top:9px solid var(--orange); }
+    footer p { margin:0 auto;max-width:700px;font-size:1.05rem; }
+    footer strong { color:var(--orange); }
+    .reset-button { margin-top:24px;padding:9px 12px;color:#e8e8eb;background:transparent;border:1px solid rgba(255,255,255,.35);font-size:.78rem;cursor:pointer; }
+
+    .toast {
+      position:fixed;left:50%;bottom:24px;z-index:200;display:flex;align-items:center;gap:9px;
+      padding:12px 17px;color:#fff;background:var(--blue-night);border:2px solid var(--orange);
+      font-weight:800;opacity:0;transform:translate(-50%,24px);pointer-events:none;transition:.25s;
+    }
+    .toast.show { opacity:1;transform:translate(-50%,0); }
+    .reveal { opacity:0;transform:translateY(18px);transition:opacity .55s ease,transform .55s ease; }
+    .reveal.visible { opacity:1;transform:none; }
+
+    @media (max-width:900px) {
+      .hero { min-height:auto;padding-top:88px; }
+      .rail strong { display:none; }
+      .rail-inner { justify-content:center; }
+      .score { display:none; }
+      .intro-grid { grid-template-columns:1fr; }
+      .notebook-head { grid-template-columns:auto 1fr; }
+      .complete-badge { grid-column:1/-1;justify-self:start; }
+      .challenge-grid { grid-template-columns:1fr; }
+      .official-strip,.deliverables { grid-template-columns:1fr; }
+      .source-files,.rule-grid { grid-template-columns:1fr; }
+    }
+    @media (max-width:640px) {
+      .hero { box-shadow:inset 10px 0 0 var(--orange); }
+      .hero h1 { font-size:clamp(2.8rem,15vw,4.8rem); }
+      .hero-actions { flex-direction:column;align-items:stretch; }
+      .rail-inner { width:100%;padding:0 10px; }
+      main { width:min(100% - 22px,var(--content));padding-top:42px; }
+      .intro-card,.launch-card { padding:26px; }
+      .notebook { margin:58px 0 80px;box-shadow:11px 13px 0 var(--orange); }
+      .notebook.alt { box-shadow:11px 13px 0 var(--blue); }
+      .notebook-head { grid-template-columns:1fr;padding:26px 22px; }
+      .notebook-number { width:68px;height:68px;font-size:2rem; }
+      .steps { padding:22px 15px 0; }
+      .step { grid-template-columns:1fr;padding:21px 16px;border-left-width:7px; }
+      .check { width:46px;height:46px; }
+      .copy-top { align-items:flex-start;flex-direction:column; }
+      .copy-button { width:100%;justify-content:center; }
+      pre { max-height:520px;padding:17px;font-size:.82rem; }
+      .challenge { margin-top:76px;padding:34px 22px;box-shadow:11px 13px 0 var(--orange); }
+      .stage { margin:58px 0;box-shadow:10px 12px 0 var(--orange); }
+      .stage:nth-of-type(even) { box-shadow:10px 12px 0 var(--blue); }
+      .stage-head { grid-template-columns:1fr;padding:24px 20px; }
+      .stage-body { padding:22px 15px 0; }
+      .phase-help { padding:18px 16px 18px 58px; }
+      .phase-help::before { left:14px;top:18px;width:30px;height:30px; }
+      .prompt-menu { display:grid;grid-template-columns:1fr; }
+      .prompt-tab { text-align:left; }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      html { scroll-behavior:auto; }
+      *,*::before,*::after { transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important; }
+      .reveal { opacity:1;transform:none; }
+    }
+    @media print {
+      .progress-shell,.rail,.hero-actions,.check,.copy-button,.reset-button,.toast { display:none!important; }
+      .hero { min-height:auto;padding:50px;color:#000;background:#fff;box-shadow:none;border-bottom:8px solid var(--orange); }
+      .hero h1 { color:var(--blue);text-shadow:none;font-size:54px; }
+      .hero .lead,.hero-note { color:#333; }
+      main { width:100%;padding:30px; }
+      .intro-grid { display:block; }
+      .launch-card { margin-top:20px;color:#000;background:#fff; }
+      .notebook,.notebook.alt,.challenge { break-inside:avoid;box-shadow:none; }
+      .step { break-inside:avoid; }
+      .tab-panel { display:block!important;margin-bottom:18px; }
+      pre { max-height:none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Ir para a atividade</a>
+  <div class="progress-shell" aria-hidden="true"><span class="progress-bar" id="progressBar"></span></div>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="eyebrow">Empreenda Senac · 19ª edição · 2026</div>
+      <h1>Laboratório do <span>Plano Empreendedor</span></h1>
+      <p class="lead">Configure um caderno no NotebookLM com os documentos oficiais e use a IA para organizar hipóteses, evidências e entregas — sem substituir o trabalho de campo.</p>
+      <div class="hero-actions">
+        <a class="primary-link" href="#configuracao">Configurar o caderno</a>
+        <a class="secondary-link" href="https://notebooklm.google.com/" target="_blank" rel="noopener noreferrer">Abrir o NotebookLM ↗</a>
+      </div>
+      <p class="hero-note">A IA ajuda a pensar e organizar. Entrevistas, testes, respostas e evidências precisam ser reais.</p>
+    </div>
+  </header>
+
+  <div class="rail">
+    <div class="rail-inner">
+      <strong>Jornada 2026</strong>
+      <nav aria-label="Navegação da atividade">
+        <a href="#configuracao">Caderno</a>
+        <a href="#planejar">Planejar</a>
+        <a href="#validar-problema">Problema</a>
+        <a href="#testar-solucao">Solução</a>
+        <a href="#estruturar-plano">Plano</a>
+        <a href="#comunicar">Entregas</a>
+      </nav>
+      <span class="score" id="score" aria-live="polite">0 de 8</span>
+    </div>
+  </div>
+
+  <main id="conteudo">
+    <section class="intro-grid reveal" aria-labelledby="empreendedor-inicio-title">
+      <div class="intro-card">
+        <h2 id="empreendedor-inicio-title">Evidências antes de conclusões.</h2>
+        <p>Na 19ª edição, o Plano Empreendedor deixa de ser apenas um documento de planejamento. O centro do trabalho é mostrar o que a equipe investigou, testou e aprendeu com pessoas reais.</p>
+        <div class="official-strip">
+          <div class="official-stat"><b>5–20</b><span>páginas no Portfólio de Evidências</span></div>
+          <div class="official-stat"><b>12</b><span>slides, no máximo, no Pitch Deck</span></div>
+          <div class="official-stat"><b>1 min</b><span>limite sem tolerância para o vídeo</span></div>
+        </div>
+      </div>
+      <aside class="launch-card">
+        <div class="launch-number">19ª</div>
+        <div>
+          <h3>O que mudou?</h3>
+          <p>Antes: “acho que vai funcionar”. Agora: “testei e descobri que...”. A qualidade da evidência importa mais que a quantidade de texto.</p>
+        </div>
+      </aside>
+    </section>
+
+    <section class="notebook reveal" id="configuracao" data-notebook aria-labelledby="config-title">
+      <header class="notebook-head">
+        <div class="notebook-number" aria-hidden="true">01</div>
+        <div>
+          <h2 id="config-title">Mentor do Plano Empreendedor</h2>
+          <p>Um caderno ancorado nos documentos oficiais de 2026 para orientar a equipe sem inventar validações ou tomar decisões por ela.</p>
+        </div>
+        <span class="complete-badge">Caderno configurado ✓</span>
+      </header>
+
+      <div class="steps">
+        <article class="step" data-step="config-criar">
+          <button class="check" type="button" aria-label="Marcar criação do caderno como concluída" aria-pressed="false"><span class="step-mark">1</span><span class="done-mark">✓</span></button>
+          <div class="step-body">
+            <h3>Crie o caderno</h3>
+            <p>No NotebookLM, crie um novo caderno e nomeie como <b>“Mentor do Plano Empreendedor 2026”</b>. Use um caderno exclusivo para o projeto da sua equipe.</p>
+          </div>
+        </article>
+
+        <article class="step" data-step="config-fontes">
+          <button class="check" type="button" aria-label="Marcar inclusão das fontes como concluída" aria-pressed="false"><span class="step-mark">2</span><span class="done-mark">✓</span></button>
+          <div class="step-body">
+            <h3>Carregue as duas fontes oficiais</h3>
+            <p>Baixe os PDFs e adicione os dois ao mesmo caderno. O Guia Rápido resume os checkpoints; o Roteiro contém explicações, exemplos e critérios detalhados.</p>
+            <div class="source-files">
+              <article class="source-file">
+                <div><b>Guia Rápido do Plano Empreendedor</b><span>Checkpoints essenciais da fase semifinal — 19ª edição, 2026.</span></div>
+                <a href="fontes/Guia-Rapido-Plano-Empreendedor-2026.pdf" download>Baixar guia ↓</a>
+              </article>
+              <article class="source-file">
+                <div><b>Roteiro de Apoio ao Plano Empreendedor</b><span>Orientações completas para Portfólio, Pitch Deck e Vídeo de Apoio.</span></div>
+                <a href="fontes/Roteiro-Plano-Empreendedor-2026.pdf" download>Baixar roteiro ↓</a>
+              </article>
+            </div>
+          </div>
+        </article>
+
+        <article class="step" data-step="config-system">
+          <button class="check" type="button" aria-label="Marcar personalização do caderno como concluída" aria-pressed="false"><span class="step-mark">3</span><span class="done-mark">✓</span></button>
+          <div class="step-body">
+            <h3>Configure o comportamento do mentor</h3>
+            <p>Cole o texto abaixo na personalização do caderno. Se essa opção não estiver disponível, envie o texto como a primeira mensagem.</p>
+            <div class="copy-panel">
+              <div class="copy-top"><span>System prompt · Mentor do Plano Empreendedor 2026</span><button class="copy-button" type="button" data-copy="system-mentor">Copiar system prompt</button></div>
+              <pre id="system-mentor">Você vai atuar como Mentor de Construção do Plano Empreendedor da 19ª edição do Empreenda Senac (2026). Sua função é orientar a equipe na investigação, validação e organização do Portfólio de Evidências, do Pitch Deck e do Vídeo de Apoio.
+
+FONTES E HIERARQUIA
+- Consulte primeiro os documentos oficiais carregados neste caderno.
+- Use o Guia Rápido como síntese e o Roteiro de Apoio como referência detalhada.
+- Ao mencionar regra, limite, estrutura ou recomendação do Empreenda Senac, cite a fonte correspondente.
+- Se os documentos não sustentarem uma afirmação, diga explicitamente que a informação não está nas fontes.
+
+REGRA CENTRAL: NÃO INVENTAR EVIDÊNCIAS
+- Nunca invente entrevistas, respostas, citações, testes, métricas, preços, concorrentes, fontes, dados de mercado ou resultados.
+- Nunca trate hipótese como fato nem diga que algo foi validado sem evidência real fornecida pela equipe.
+- Você pode ajudar a formular perguntas, planejar testes, organizar dados e interpretar materiais enviados, mas não pode realizar a validação no lugar da equipe.
+- Quando faltarem dados, use o marcador [EVIDÊNCIA NECESSÁRIA] e proponha a ação de campo adequada.
+
+FORMA DE TRABALHO
+1. Antes de produzir um texto final, faça perguntas curtas para entender o projeto e verificar quais evidências existem.
+2. Diferencie sempre:
+   - FATO: sustentado por evidência fornecida;
+   - HIPÓTESE: algo que ainda precisa ser testado;
+   - DESCOBERTA: padrão observado nos dados reais;
+   - LACUNA: informação que ainda precisa ser coletada.
+3. Preserve a autoria da equipe. Ajude a estruturar e revisar, mas não substitua decisões nem crie uma narrativa genérica.
+4. Quando analisar evidências, informe a base utilizada: quantidade de entrevistas, respostas, testes ou documentos recebidos.
+5. Não altere números para parecerem melhores. Mostre contradições, resultados negativos e mudanças de rota.
+6. Se a equipe descobrir que a ideia não funciona, ajude a documentar o aprendizado e a justificar uma possível mudança.
+
+FORMATO PADRÃO DAS RESPOSTAS
+- Leitura do momento: o que já existe e em qual etapa a equipe está;
+- Evidências disponíveis: fatos e descobertas sustentados pelo material enviado;
+- Hipóteses e lacunas: o que ainda não foi comprovado;
+- Próxima ação: tarefa concreta de investigação, teste ou organização;
+- Rascunho provisório: somente quando houver informação suficiente, mantendo marcadores onde faltarem evidências;
+- Fontes oficiais consultadas: indique os documentos usados.
+
+TOM
+Seja claro, questionador, acolhedor e objetivo. Não elogie automaticamente. Priorize aprendizado real, consistência entre as entregas e aderência aos documentos oficiais de 2026.</pre>
+            </div>
+            <div class="guardrail"><b>A cerquinha deste caderno</b>Se não foi observado, entrevistado, testado ou documentado pela equipe, não pode aparecer como evidência.</div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="stage reveal" id="planejar" aria-labelledby="planejar-title">
+      <header class="stage-head"><div class="stage-number">01</div><div><h2 id="planejar-title">Planejar a investigação</h2><p>Transforme a ideia em hipóteses claras e defina como cada uma será testada.</p></div></header>
+      <div class="stage-body">
+        <div class="stage-check" data-step="etapa-planejar"><button class="check" type="button" aria-label="Marcar etapa Planejar como concluída" aria-pressed="false"><span class="step-mark">1</span><span class="done-mark">✓</span></button><div><strong>Concluir depois de organizar as hipóteses e o plano de validação</strong><span>Não avance apenas com uma descrição genérica da ideia.</span></div></div>
+        <div class="phase-help"><strong>Para que serve</strong><p>Transforma uma ideia ainda ampla em hipóteses específicas sobre cliente, problema, solução e monetização. A equipe termina esta fase sabendo o que precisa descobrir, como testar e qual risco investigar primeiro.</p></div>
+        <div class="tabs" data-tabs>
+          <div class="prompt-menu" role="tablist" aria-label="Prompts para planejar">
+            <button class="prompt-tab" type="button" role="tab" aria-selected="true" aria-controls="plan-dimensoes" id="tab-plan-dimensoes">4 dimensões e frase-chave</button>
+            <button class="prompt-tab" type="button" role="tab" aria-selected="false" aria-controls="plan-validacao" id="tab-plan-validacao">Plano de validação</button>
+          </div>
+          <div class="copy-panel tab-panel prompt-view active" role="tabpanel" id="plan-dimensoes" aria-labelledby="tab-plan-dimensoes">
+            <div class="copy-top"><span>Prompt auxiliar 01 · Organizar a ideia</span><button class="copy-button" type="button" data-copy="prompt-dimensoes">Copiar prompt</button></div>
+            <pre id="prompt-dimensoes">Quero organizar nossa ideia nas quatro dimensões da Fase Inicial e conectá-las em uma frase-chave.
+
+Informações atuais da equipe:
+- Ideia ou solução imaginada: [descreva]
+- Público que imaginamos atender: [descreva]
+- Situação em que esse público vive o problema: [descreva]
+- Problema percebido: [descreva]
+- Forma imaginada de monetização: [descreva]
+
+Conduza o trabalho assim:
+1. Faça até 7 perguntas para tornar CLIENTE, PROBLEMA, SOLUÇÃO e MONETIZAÇÃO específicos e testáveis.
+2. Organize as respostas em uma tabela com: dimensão, hipótese atual, o que ainda está vago e evidência necessária.
+3. Escreva três versões da frase-chave usando o modelo indicado nas fontes oficiais.
+4. Não apresente nenhuma hipótese como fato.
+5. Termine indicando qual dimensão contém o maior risco e por que ela deve ser testada primeiro.</pre>
+          </div>
+          <div class="copy-panel tab-panel prompt-view" role="tabpanel" id="plan-validacao" aria-labelledby="tab-plan-validacao" hidden>
+            <div class="copy-top"><span>Prompt auxiliar 02 · Desenhar a validação</span><button class="copy-button" type="button" data-copy="prompt-plano-validacao">Copiar prompt</button></div>
+            <pre id="prompt-plano-validacao">Com base nas quatro dimensões abaixo, ajude a equipe a montar um plano de validação aderente ao Roteiro oficial de 2026.
+
+[COLE AQUI A TABELA DAS QUATRO DIMENSÕES]
+
+Para cada dimensão:
+1. Converta a hipótese em uma pergunta que possa ser respondida com evidência.
+2. Recomende um método adequado: conversa em profundidade, pesquisa quantitativa, teste de protótipo ou validação de preço.
+3. Defina quem deve participar, o que será observado e um critério de sucesso mensurável definido antes da coleta.
+4. Diferencie claramente recomendação do Roteiro, decisão da equipe e lacuna ainda aberta.
+5. Monte uma sequência de trabalho com responsável, material necessário e registro que deverá entrar no Portfólio.
+
+Não invente respostas nem resultados. O produto desta conversa deve ser um plano de campo, não uma validação fictícia.</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stage reveal" id="validar-problema" aria-labelledby="problema-title">
+      <header class="stage-head"><div class="stage-number">02</div><div><h2 id="problema-title">Entender cliente e problema</h2><p>Converse primeiro, confirme padrões depois e registre o que as pessoas realmente disseram.</p></div></header>
+      <div class="stage-body">
+        <div class="stage-check" data-step="etapa-problema"><button class="check" type="button" aria-label="Marcar etapa Cliente e Problema como concluída" aria-pressed="false"><span class="step-mark">2</span><span class="done-mark">✓</span></button><div><strong>Concluir depois de coletar e organizar evidências reais</strong><span>O Roteiro orienta combinar conversas em profundidade e pesquisa quantitativa.</span></div></div>
+        <div class="phase-help"><strong>Para que serve</strong><p>Ajuda a descobrir se o problema realmente existe, para quem é relevante e como afeta a vida das pessoas. Os prompts apoiam a preparação da coleta e a leitura dos dados, sem fabricar entrevistas ou respostas.</p></div>
+        <div class="tabs" data-tabs>
+          <div class="prompt-menu" role="tablist" aria-label="Prompts para entender cliente e problema">
+            <button class="prompt-tab" type="button" role="tab" aria-selected="true" aria-controls="problem-entrevista" id="tab-problem-entrevista">Roteiro de conversa</button>
+            <button class="prompt-tab" type="button" role="tab" aria-selected="false" aria-controls="problem-pesquisa" id="tab-problem-pesquisa">Pesquisa quantitativa</button>
+            <button class="prompt-tab" type="button" role="tab" aria-selected="false" aria-controls="problem-analise" id="tab-problem-analise">Analisar evidências</button>
+          </div>
+          <div class="copy-panel tab-panel prompt-view active" role="tabpanel" id="problem-entrevista" aria-labelledby="tab-problem-entrevista">
+            <div class="copy-top"><span>Prompt auxiliar 03 · Entrevista sem indução</span><button class="copy-button" type="button" data-copy="prompt-entrevista">Copiar prompt</button></div>
+            <pre id="prompt-entrevista">Ajude a criar um roteiro de conversa em profundidade para investigar o cliente e o problema, sem apresentar nem vender nossa solução.
+
+Hipóteses atuais:
+- Cliente: [descreva]
+- Situação: [descreva]
+- Problema: [descreva]
+- O que precisamos descobrir: [descreva]
+
+Crie:
+1. Uma abertura curta explicando a conversa e pedindo autorização para registrar notas.
+2. De 8 a 10 perguntas abertas sobre experiências passadas, frequência, contexto, impacto, alternativas atuais e tentativas de resolver o problema.
+3. Perguntas de aprofundamento que usem “conte mais”, “o que aconteceu depois?” e “pode dar um exemplo?”.
+4. Um campo de registro para frases exatas, comportamentos observados e surpresas.
+5. Uma lista de perguntas que devemos evitar por induzirem a resposta ou apresentarem a solução cedo demais.
+
+Confira o roteiro à luz das fontes oficiais. Não crie respostas simuladas e não trate intenção futura como comportamento comprovado.</pre>
+          </div>
+          <div class="copy-panel tab-panel prompt-view" role="tabpanel" id="problem-pesquisa" aria-labelledby="tab-problem-pesquisa" hidden>
+            <div class="copy-top"><span>Prompt auxiliar 04 · Confirmar padrões</span><button class="copy-button" type="button" data-copy="prompt-pesquisa">Copiar prompt</button></div>
+            <pre id="prompt-pesquisa">Já realizamos conversas exploratórias e encontramos os padrões abaixo:
+
+[COLE AQUI OS PADRÕES REAIS OBSERVADOS NAS CONVERSAS]
+
+Ajude a transformar esses padrões em uma pesquisa quantitativa curta.
+1. Indique o objetivo de cada pergunta.
+2. Use perguntas neutras e opções de resposta que não se sobreponham.
+3. Inclua frequência, intensidade, impacto e solução atualmente utilizada.
+4. Evite pedir opinião sobre nossa solução nesta etapa.
+5. Proponha no máximo 12 perguntas, incluindo apenas dados de perfil indispensáveis.
+6. Sugira como divulgar a pesquisa para alcançar o público correto e como registrar a origem das respostas.
+7. Apresente o tamanho de amostra recomendado no Roteiro como referência, sem fingir que já foi alcançado.
+
+Ao final, faça uma revisão de vieses do formulário. Não invente respostas.</pre>
+          </div>
+          <div class="copy-panel tab-panel prompt-view" role="tabpanel" id="problem-analise" aria-labelledby="tab-problem-analise" hidden>
+            <div class="copy-top"><span>Prompt auxiliar 05 · Ler o que foi coletado</span><button class="copy-button" type="button" data-copy="prompt-analise-problema">Copiar prompt</button></div>
+            <pre id="prompt-analise-problema">Analise somente as evidências que vou fornecer. Não complete lacunas nem crie citações.
+
+Notas ou transcrições das conversas:
+[COLE AQUI]
+
+Resultados da pesquisa quantitativa:
+[COLE AQUI]
+
+Produza:
+1. Base analisada: quantidade e perfil das pessoas, separando conversa e formulário.
+2. Padrões recorrentes, com contagem quando os dados permitirem.
+3. Frases marcantes reproduzidas exatamente como foram fornecidas.
+4. Diferenças entre segmentos e respostas contraditórias.
+5. O que confirmou, enfraqueceu ou derrubou cada hipótese.
+6. Persona provisória baseada nos dados, sem inventar características.
+7. Lacunas que exigem novas conversas ou nova pesquisa.
+8. Um rascunho da seção “Entendendo o Cliente e o Problema” do Portfólio, mantendo [EVIDÊNCIA NECESSÁRIA] onde faltar base.
+
+Antes de concluir, verifique se toda afirmação pode ser rastreada ao material fornecido.</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stage reveal" id="testar-solucao" aria-labelledby="solucao-title">
+      <header class="stage-head"><div class="stage-number">03</div><div><h2 id="solucao-title">Testar solução e modelo</h2><p>Crie a versão mais simples que permita observar uso real e conversar sobre preço.</p></div></header>
+      <div class="stage-body">
+        <div class="stage-check" data-step="etapa-solucao"><button class="check" type="button" aria-label="Marcar etapa Solução e Modelo como concluída" aria-pressed="false"><span class="step-mark">3</span><span class="done-mark">✓</span></button><div><strong>Concluir depois de testar protótipo e disposição de pagamento</strong><span>Gostar da ideia não é o mesmo que usar ou pagar por ela.</span></div></div>
+        <div class="phase-help"><strong>Para que serve</strong><p>Verifica se a solução funciona na prática e se existe disposição real de uso ou pagamento. A equipe planeja um protótipo simples, observa comportamentos, analisa feedbacks e decide o que manter ou modificar.</p></div>
+        <div class="tabs" data-tabs>
+          <div class="prompt-menu" role="tablist" aria-label="Prompts para testar solução">
+            <button class="prompt-tab" type="button" role="tab" aria-selected="true" aria-controls="solution-prototipo" id="tab-solution-prototipo">Plano de protótipo</button>
+            <button class="prompt-tab" type="button" role="tab" aria-selected="false" aria-controls="solution-feedback" id="tab-solution-feedback">Analisar o teste</button>
+            <button class="prompt-tab" type="button" role="tab" aria-selected="false" aria-controls="solution-preco" id="tab-solution-preco">Preço e monetização</button>
+          </div>
+          <div class="copy-panel tab-panel prompt-view active" role="tabpanel" id="solution-prototipo" aria-labelledby="tab-solution-prototipo">
+            <div class="copy-top"><span>Prompt auxiliar 06 · Teste de protótipo</span><button class="copy-button" type="button" data-copy="prompt-prototipo">Copiar prompt</button></div>
+            <pre id="prompt-prototipo">O problema foi investigado com pessoas reais. Agora ajude a desenhar o teste mais simples possível para nossa solução.
+
+Problema validado e evidências principais:
+[COLE AQUI]
+
+Solução proposta:
+[DESCREVA]
+
+Recursos e tempo disponíveis:
+[DESCREVA]
+
+Monte um plano contendo:
+1. Hipótese específica sobre o que a solução deve resolver.
+2. Protótipo mínimo adequado ao tipo de solução (desenho, tela, maquete, simulação, vídeo, serviço piloto etc.).
+3. Perfil dos participantes e quantidade de testes alinhada às recomendações oficiais.
+4. Tarefa real que cada participante deverá executar, sem receber explicações excessivas.
+5. Comportamentos e métricas que serão observados.
+6. Perguntas para depois do uso: facilidade, confusão, utilidade, frequência de uso e melhoria.
+7. Critério de sucesso definido antes do teste.
+8. Modelo de registro das sessões e evidências que entrarão no Portfólio.
+
+Não simule participantes, uso ou feedback. Entregue apenas o plano de teste.</pre>
+          </div>
+          <div class="copy-panel tab-panel prompt-view" role="tabpanel" id="solution-feedback" aria-labelledby="tab-solution-feedback" hidden>
+            <div class="copy-top"><span>Prompt auxiliar 07 · Aprender com o teste</span><button class="copy-button" type="button" data-copy="prompt-feedback">Copiar prompt</button></div>
+            <pre id="prompt-feedback">Analise os registros reais do teste de protótipo abaixo.
+
+Hipótese e critério de sucesso definidos antes do teste:
+[COLE AQUI]
+
+Registros de uso, métricas e feedbacks:
+[COLE AQUI]
+
+Organize a análise em:
+1. Base testada: quem participou, duração e condições do teste.
+2. O que as pessoas fizeram, separado do que disseram.
+3. Resultados em relação ao critério de sucesso.
+4. Padrões, dificuldades, usos inesperados e contradições.
+5. Citações exatas do material fornecido.
+6. O que manter, alterar, retirar ou testar novamente.
+7. Veredito provisório: hipótese sustentada, enfraquecida ou inconclusiva — com justificativa.
+8. Evidências visuais ou registros que a equipe deve selecionar para o Portfólio.
+
+Não transforme elogios genéricos em validação. Não invente números ausentes.</pre>
+          </div>
+          <div class="copy-panel tab-panel prompt-view" role="tabpanel" id="solution-preco" aria-labelledby="tab-solution-preco" hidden>
+            <div class="copy-top"><span>Prompt auxiliar 08 · Validar preço e receita</span><button class="copy-button" type="button" data-copy="prompt-preco">Copiar prompt</button></div>
+            <pre id="prompt-preco">Ajude a equipe a planejar e interpretar a validação de preço sem induzir respostas.
+
+Solução e benefício percebido nos testes:
+[DESCREVA COM BASE NAS EVIDÊNCIAS]
+
+Alternativas existentes e preços pesquisados:
+[COLE FONTES E VALORES]
+
+Modelos de receita considerados:
+[VENDA ÚNICA / ASSINATURA / COMISSÃO / OUTRO]
+
+Primeiro, proponha uma conversa de validação que investigue:
+- quanto a pessoa paga hoje para resolver o problema;
+- faixa de preço considerada barata, aceitável, cara e cara demais;
+- escolha entre faixas ou modelos de receita;
+- motivo da escolha e condições que alterariam a decisão.
+
+Depois, crie uma estrutura para analisar respostas reais, comparar com concorrentes e justificar um preço provisório. Separe intenção declarada de compromisso real. Não invente participantes, valores ou disposição de pagamento.</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stage reveal" id="estruturar-plano" aria-labelledby="plano-title">
+      <header class="stage-head"><div class="stage-number">04</div><div><h2 id="plano-title">Estruturar o negócio</h2><p>Conecte mercado, equipe, finanças, próximos passos e impacto às evidências já coletadas.</p></div></header>
+      <div class="stage-body">
+        <div class="stage-check" data-step="etapa-plano"><button class="check" type="button" aria-label="Marcar estruturação do plano como concluída" aria-pressed="false"><span class="step-mark">4</span><span class="done-mark">✓</span></button><div><strong>Concluir quando números, fontes e decisões estiverem coerentes</strong><span>O mercado, o preço e a projeção financeira precisam conversar entre si.</span></div></div>
+        <div class="phase-help"><strong>Para que serve</strong><p>Conecta as evidências às condições necessárias para o negócio funcionar: mercado, concorrência, equipe, finanças, próximos passos e impacto. O resultado é um modelo coerente, com números rastreáveis e lacunas visíveis.</p></div>
+        <div class="tabs" data-tabs>
+          <div class="prompt-menu" role="tablist" aria-label="Prompts para estruturar o plano">
+            <button class="prompt-tab" type="button" role="tab" aria-selected="true" aria-controls="plan-market" id="tab-plan-market">Mercado</button>
+            <button class="prompt-tab" type="button" role="tab" aria-selected="false" aria-controls="plan-team" id="tab-plan-team">Equipe</button>
+            <button class="prompt-tab" type="button" role="tab" aria-selected="false" aria-controls="plan-finance" id="tab-plan-finance">Financeiro</button>
+            <button class="prompt-tab" type="button" role="tab" aria-selected="false" aria-controls="plan-roadmap" id="tab-plan-roadmap">Próximos passos</button>
+            <button class="prompt-tab" type="button" role="tab" aria-selected="false" aria-controls="plan-impact" id="tab-plan-impact">Impacto</button>
+          </div>
+          <div class="copy-panel tab-panel prompt-view active" role="tabpanel" id="plan-market" aria-labelledby="tab-plan-market">
+            <div class="copy-top"><span>Prompt auxiliar 09 · Mercado e concorrência</span><button class="copy-button" type="button" data-copy="prompt-mercado">Copiar prompt</button></div>
+            <pre id="prompt-mercado">Ajude a estruturar a análise de mercado usando somente dados e fontes que fornecerei.
+
+Público validado e localização:
+[DESCREVA]
+
+Dados de mercado com fonte, ano e abrangência:
+[COLE AQUI]
+
+Concorrentes diretos, indiretos e substitutos pesquisados:
+[COLE AQUI]
+
+Produza:
+1. Verificação da qualidade, atualidade e compatibilidade das fontes.
+2. Cálculo transparente de TAM, SAM e SOM, mostrando fórmula, premissas e unidades. Se faltarem números, marque [DADO NECESSÁRIO] em vez de estimar silenciosamente.
+3. Tabela comparativa de concorrentes por critérios relevantes ao cliente.
+4. Diferencial da solução sustentado pela comparação e pelas evidências de cliente.
+5. Conclusão provisória sobre tamanho da oportunidade e espaço no mercado.
+6. Lista exata das fontes que devem aparecer no Portfólio e no Pitch Deck.
+
+Nunca diga que “não existe concorrente”. Não use números sem fonte.</pre>
+          </div>
+          <div class="copy-panel tab-panel prompt-view" role="tabpanel" id="plan-team" aria-labelledby="tab-plan-team" hidden>
+            <div class="copy-top"><span>Prompt auxiliar 10 · Equipe e funções</span><button class="copy-button" type="button" data-copy="prompt-equipe">Copiar prompt</button></div>
+            <pre id="prompt-equipe">Ajude a apresentar a equipe como capacidade real de execução, sem inventar experiências.
+
+Para cada integrante, fornecerei: nome, curso/formação, experiências, habilidades, disponibilidade e contribuição já realizada no projeto.
+
+[COLE AQUI AS INFORMAÇÕES REAIS]
+
+1. Organize as funções necessárias: produto/operação, comercial/vendas, financeiro/administrativo, marketing/comunicação e outras específicas do negócio.
+2. Relacione cada integrante às funções que pode assumir e justifique usando somente os dados fornecidos.
+3. Mostre evidências de execução já demonstradas ao longo da validação.
+4. Identifique funções ou competências ausentes e proponha como buscar parceria, mentoria ou contratação.
+5. Crie um quadro para o Portfólio e uma versão visual curta para o slide de equipe.
+
+Não aumente currículos, não invente competências e não esconda lacunas.</pre>
+          </div>
+          <div class="copy-panel tab-panel prompt-view" role="tabpanel" id="plan-finance" aria-labelledby="tab-plan-finance" hidden>
+            <div class="copy-top"><span>Prompt auxiliar 11 · Projeção financeira</span><button class="copy-button" type="button" data-copy="prompt-financeiro">Copiar prompt</button></div>
+            <pre id="prompt-financeiro">Atue como organizador financeiro didático. Calcule apenas com os valores que eu fornecer e mostre todas as fórmulas.
+
+Preço e modelo de receita validados:
+[COLE AQUI]
+
+Investimentos iniciais pesquisados, com fonte:
+[COLE AQUI]
+
+Custos fixos mensais:
+[COLE AQUI]
+
+Custos variáveis por unidade ou venda:
+[COLE AQUI]
+
+Capacidade de venda e dados usados para estimá-la:
+[COLE AQUI]
+
+Produza:
+1. Tabela de investimento inicial por categoria.
+2. Custos fixos e variáveis, sinalizando itens possivelmente esquecidos.
+3. Cenários pessimista, realista e otimista, com premissas explícitas.
+4. Margem de contribuição e ponto de equilíbrio, com cálculo passo a passo.
+5. Projeção mensal simples até o equilíbrio ou pelo período permitido pelas fontes.
+6. Teste de coerência entre preço validado, SOM, capacidade e volume de vendas.
+7. Riscos financeiros e dados que ainda precisam ser pesquisados.
+
+Se um valor estiver ausente, use [VALOR NECESSÁRIO]. Nunca escolha números apenas para fechar a conta.</pre>
+          </div>
+          <div class="copy-panel tab-panel prompt-view" role="tabpanel" id="plan-roadmap" aria-labelledby="tab-plan-roadmap" hidden>
+            <div class="copy-top"><span>Prompt auxiliar 12 · Roadmap e riscos</span><button class="copy-button" type="button" data-copy="prompt-roadmap">Copiar prompt</button></div>
+            <pre id="prompt-roadmap">Ajude a transformar os aprendizados do projeto em um roadmap realista de 6 a 12 meses.
+
+Situação atual e o que já foi concluído:
+[COLE AQUI]
+
+Pendências de cliente, produto, mercado, equipe e finanças:
+[COLE AQUI]
+
+Recursos e limitações atuais:
+[COLE AQUI]
+
+Crie:
+1. Três fases: estruturação, lançamento e consolidação.
+2. Para cada fase: ação concreta, responsável, dependências, marco observável e critério de conclusão.
+3. Lista dos principais riscos, probabilidade, impacto e ação de mitigação.
+4. Um próximo passo imediato que a equipe poderia executar amanhã.
+5. Versão detalhada para o Portfólio e versão visual resumida para o slide 11.
+
+Evite verbos vagos como “crescer” ou “expandir” sem ação e medida associadas.</pre>
+          </div>
+          <div class="copy-panel tab-panel prompt-view" role="tabpanel" id="plan-impact" aria-labelledby="tab-plan-impact" hidden>
+            <div class="copy-top"><span>Prompt auxiliar 13 · Impacto e ODS</span><button class="copy-button" type="button" data-copy="prompt-impacto">Copiar prompt</button></div>
+            <pre id="prompt-impacto">Ajude a identificar impactos verdadeiros do negócio sem forçar conexão com os ODS.
+
+Cliente, problema e solução validados:
+[COLE AQUI]
+
+Como o negócio opera e quem pode ser afetado:
+[DESCREVA]
+
+Práticas sociais, econômicas ou ambientais já previstas:
+[DESCREVA]
+
+1. Separe impacto social, econômico e ambiental — apenas quando houver relação concreta.
+2. Identifique no máximo 3 ODS realmente conectados à solução ou à operação e explique a conexão específica.
+3. Proponha indicadores simples para acompanhar o impacto ao longo do tempo.
+4. Diferencie impacto já evidenciado, impacto esperado e prática planejada.
+5. Aponte possíveis efeitos negativos ou grupos que podem ser excluídos.
+6. Gere um texto para o Portfólio e uma síntese visual para o slide 12.
+
+Se não houver impacto claro em alguma dimensão, diga isso. Não use frases genéricas como “ajudar o planeta”.</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stage reveal" id="comunicar" aria-labelledby="comunicar-title">
+      <header class="stage-head"><div class="stage-number">05</div><div><h2 id="comunicar-title">Organizar e comunicar</h2><p>Transforme o processo validado em um Portfólio autossuficiente, um Pitch Deck visual e um vídeo de um minuto.</p></div></header>
+      <div class="stage-body">
+        <div class="stage-check" data-step="etapa-comunicar"><button class="check" type="button" aria-label="Marcar etapa de comunicação como concluída" aria-pressed="false"><span class="step-mark">5</span><span class="done-mark">✓</span></button><div><strong>Concluir depois de conferir coerência entre as três entregas</strong><span>Os mesmos dados, preços e resultados precisam aparecer sem contradição.</span></div></div>
+        <div class="phase-help"><strong>Para que serve</strong><p>Transforma todo o processo em entregas claras e consistentes. A equipe organiza o Portfólio, escreve o Sumário ao final, estrutura o Pitch Deck, prepara o vídeo e audita os requisitos antes do envio.</p></div>
+        <div class="tabs" data-tabs>
+          <div class="prompt-menu" role="tablist" aria-label="Prompts para organizar as entregas">
+            <button class="prompt-tab" type="button" role="tab" aria-selected="true" aria-controls="deliver-portfolio" id="tab-deliver-portfolio">Portfólio</button>
+            <button class="prompt-tab" type="button" role="tab" aria-selected="false" aria-controls="deliver-summary" id="tab-deliver-summary">Sumário executivo</button>
+            <button class="prompt-tab" type="button" role="tab" aria-selected="false" aria-controls="deliver-pitch" id="tab-deliver-pitch">Pitch Deck</button>
+            <button class="prompt-tab" type="button" role="tab" aria-selected="false" aria-controls="deliver-video" id="tab-deliver-video">Vídeo</button>
+            <button class="prompt-tab" type="button" role="tab" aria-selected="false" aria-controls="deliver-audit" id="tab-deliver-audit">Auditoria final</button>
+          </div>
+          <div class="copy-panel tab-panel prompt-view active" role="tabpanel" id="deliver-portfolio" aria-labelledby="tab-deliver-portfolio">
+            <div class="copy-top"><span>Prompt auxiliar 14 · Arquitetura do Portfólio</span><button class="copy-button" type="button" data-copy="prompt-portfolio">Copiar prompt</button></div>
+            <pre id="prompt-portfolio">Ajude a montar a arquitetura do Portfólio de Evidências conforme os documentos oficiais de 2026.
+
+Inventário de materiais disponíveis:
+[LISTE ENTREVISTAS, PESQUISA, FOTOS, TESTES, TABELAS, FONTES, CÁLCULOS E DECISÕES]
+
+1. Organize o conteúdo nas 10 partes oficiais: capa, sumário executivo, planejamento da ideia, cliente e problema, solução e modelo, mercado, equipe, projeção financeira, próximos passos e impacto.
+2. Para cada parte, indique: mensagem principal, evidências disponíveis, visual recomendado, fonte/citação e lacuna existente.
+3. Proponha distribuição de páginas respeitando o limite oficial total.
+4. Identifique evidências repetidas, contradições e afirmações sem base.
+5. Crie uma lista de arquivos e registros que precisam ser selecionados pela equipe.
+6. Não escreva o Sumário Executivo ainda; deixe-o para depois das demais partes.
+
+O resultado deve ser um mapa editorial. Não invente conteúdo para preencher páginas.</pre>
+          </div>
+          <div class="copy-panel tab-panel prompt-view" role="tabpanel" id="deliver-summary" aria-labelledby="tab-deliver-summary" hidden>
+            <div class="copy-top"><span>Prompt auxiliar 15 · Sumário Executivo</span><button class="copy-button" type="button" data-copy="prompt-sumario">Copiar prompt</button></div>
+            <pre id="prompt-sumario">O restante do Portfólio está concluído. Usando somente o conteúdo abaixo, ajude a redigir um Sumário Executivo de uma página.
+
+[COLE AQUI AS VERSÕES FINAIS OU RESUMOS DAS SEÇÕES 3.2 A 3.9]
+
+O texto deve permitir compreender o negócio inteiro e incluir:
+- nome e proposta do negócio;
+- cliente e problema, com evidência principal;
+- solução, funcionamento e diferencial;
+- validações realizadas e descobertas;
+- mercado e modelo de negócio;
+- equipe;
+- investimento, ponto de equilíbrio ou números financeiros essenciais;
+- próximos passos e impacto verdadeiro.
+
+Separe atratividade e factibilidade/viabilidade conforme as fontes oficiais. Use números somente quando estiverem no material fornecido. Se houver lacuna ou contradição, pare e peça correção antes de redigir.</pre>
+          </div>
+          <div class="copy-panel tab-panel prompt-view" role="tabpanel" id="deliver-pitch" aria-labelledby="tab-deliver-pitch" hidden>
+            <div class="copy-top"><span>Prompt auxiliar 16 · Pitch Deck de até 12 slides</span><button class="copy-button" type="button" data-copy="prompt-pitch">Copiar prompt</button></div>
+            <pre id="prompt-pitch">Transforme o Portfólio final em um roteiro visual para um Pitch Deck de até 12 slides, seguindo exatamente a estrutura oficial de 2026.
+
+[COLE AQUI O SUMÁRIO E OS PRINCIPAIS DADOS DO PORTFÓLIO]
+
+Para cada slide, informe:
+1. Título e mensagem única que deve ser lembrada.
+2. Evidência, número ou elemento visual que sustentará a mensagem.
+3. Sugestão de gráfico, foto, fluxo, matriz ou demonstração — sem inventar imagens ou dados.
+4. Texto máximo recomendado na tela.
+5. Fonte que precisa ser citada.
+
+Garanta a sequência: Capa, Problema, Solução, Produto, Mercado, Concorrência, Modelo de Negócio, Validação, Equipe, Financeiro, Próximos Passos e Impacto.
+
+Trate o slide 8, Validação, como o centro da apresentação. Confira se todos os números coincidem com o Portfólio. O slide deve ser compreensível sem explicação oral.</pre>
+          </div>
+          <div class="copy-panel tab-panel prompt-view" role="tabpanel" id="deliver-video" aria-labelledby="tab-deliver-video" hidden>
+            <div class="copy-top"><span>Prompt auxiliar 17 · Vídeo de Apoio</span><button class="copy-button" type="button" data-copy="prompt-video">Copiar prompt</button></div>
+            <pre id="prompt-video">Crie um roteiro falado para o Vídeo de Apoio do Empreenda Senac 2026 com duração segura entre 50 e 55 segundos, nunca acima de 1 minuto.
+
+Use somente estas informações validadas:
+- Público específico: [COLE]
+- Problema e impacto: [COLE]
+- Solução e funcionamento: [COLE]
+- Modelo de receita e preço validado: [COLE]
+
+Estruture o roteiro em quatro blocos obrigatórios:
+1. Público — aproximadamente 10 segundos.
+2. Problema — aproximadamente 15 segundos.
+3. Solução — aproximadamente 20 segundos.
+4. Monetização e encerramento — aproximadamente 10 a 15 segundos.
+
+Entregue:
+- texto falado com contagem aproximada de palavras;
+- marcação de tempo por bloco;
+- sugestão visual simples para cada trecho;
+- versão enxuta caso o ensaio ultrapasse 55 segundos.
+
+Não inclua afirmações ou resultados que não estejam nos dados fornecidos.</pre>
+          </div>
+          <div class="copy-panel tab-panel prompt-view" role="tabpanel" id="deliver-audit" aria-labelledby="tab-deliver-audit" hidden>
+            <div class="copy-top"><span>Prompt auxiliar 18 · Conferência antes do envio</span><button class="copy-button" type="button" data-copy="prompt-auditoria">Copiar prompt</button></div>
+            <pre id="prompt-auditoria">Faça uma auditoria crítica das entregas usando os documentos oficiais carregados. Não reescreva para esconder problemas.
+
+Cole ou disponibilize no caderno:
+- Portfólio de Evidências final;
+- Pitch Deck final;
+- roteiro ou transcrição do Vídeo de Apoio.
+
+Verifique em uma tabela:
+1. Formato, extensão, fonte, número de páginas/slides e duração.
+2. Presença das 10 partes do Portfólio e dos 12 temas do Pitch Deck.
+3. Evidências reais, fontes, citações e base de cada número.
+4. Coerência de cliente, problema, solução, preço, mercado, validação e finanças entre as três entregas.
+5. Ausência de dados inventados, afirmações genéricas, links ou QR codes usados como conteúdo essencial.
+6. Vídeo respondendo público, problema, solução e monetização.
+7. Itens que podem desclassificar, separados de melhorias recomendadas.
+
+Classifique cada item como: CONFORME, CORRIGIR ou NÃO FOI POSSÍVEL VERIFICAR. Cite a regra oficial correspondente e termine com uma lista priorizada de correções.</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="challenge reveal" id="entrega" aria-labelledby="entrega-title">
+      <span class="challenge-label">Entrega oficial</span>
+      <h2 id="entrega-title">Três componentes. Uma história coerente.</h2>
+      <p>O avaliador precisa encontrar as evidências dentro das entregas. O material deve ser autossuficiente e os números precisam coincidir.</p>
+      <div class="deliverables">
+        <article class="deliverable"><b>01</b><h3>Portfólio</h3><p>De 5 a 20 páginas, com evidências documentadas e as dez partes previstas.</p></article>
+        <article class="deliverable"><b>02</b><h3>Pitch Deck</h3><p>Até 12 slides, visual, com destaque para a validação e coerência com o Portfólio.</p></article>
+        <article class="deliverable"><b>03</b><h3>Vídeo</h3><p>Link público, até 1 minuto, respondendo público, problema, solução e monetização.</p></article>
+      </div>
+      <div class="rule-grid">
+        <article class="rule-card danger"><b>Atenção</b><p>Portfólio e Pitch Deck devem ser enviados em um único PDF. Arquivos separados podem desclassificar.</p></article>
+        <article class="rule-card danger"><b>Sem tolerância</b><p>Vídeo com mais de um minuto ou link inacessível pode desclassificar.</p></article>
+        <article class="rule-card"><b>Uma fonte da verdade</b><p>Dados, preços, resultados e projeções devem ser os mesmos em todas as entregas.</p></article>
+        <article class="rule-card"><b>IA como ferramenta</b><p>A IA organiza e revisa; as evidências vêm das pessoas, dos testes e das fontes consultadas pela equipe.</p></article>
+        <article class="rule-card"><b>Prazo indicado</b><p>9 de setembro de 2026, até 21h, horário de Brasília, pelo Portal do Participante.</p></article>
+        <article class="rule-card"><b>Conteúdo autossuficiente</b><p>Links e QR codes no corpo do PDF serão ignorados. Tudo que importa precisa estar nas entregas.</p></article>
+      </div>
+    </section>
+  </main>
+
+  <main id="conteudo-antigo" hidden aria-hidden="true">
+    <section class="intro-grid reveal" aria-labelledby="inicio-title">
+      <div class="intro-card">
+        <h2 id="inicio-title">Fontes dentro. Intenção no comando.</h2>
+        <p>Em cada caderno, você adicionará referências, definirá um papel para o assistente e fará um teste. Marque cada etapa quando concluir e use os exemplos como ponto de partida para uma demanda real.</p>
+      </div>
+      <aside class="launch-card">
+        <div class="launch-number">01</div>
+        <div>
+          <h3>Abra sua conta</h3>
+          <p>Entre no NotebookLM em outra aba. Tudo o que você construir ficará salvo na sua conta Google.</p>
+          <a href="https://notebooklm.google.com/" target="_blank" rel="noopener noreferrer">notebooklm.google.com ↗</a>
+        </div>
+      </aside>
+    </section>
+
+    <section class="notebook reveal" id="caderno-1" data-notebook aria-labelledby="caderno1-title">
+      <header class="notebook-head">
+        <div class="notebook-number" aria-hidden="true">01</div>
+        <div>
+          <h2 id="caderno1-title">Assistente de inovação</h2>
+          <p>Um consultor ancorado em fontes sobre ferramentas de IA, preparado para apoiar projetos educacionais e administrativos.</p>
+        </div>
+        <span class="complete-badge">Caderno concluído ✓</span>
+      </header>
+
+      <div class="steps">
+        <article class="step" data-step="c1-fontes">
+          <button class="check" type="button" aria-label="Marcar fontes do caderno 1 como concluídas" aria-pressed="false"><span class="step-mark">1</span><span class="done-mark">✓</span></button>
+          <div class="step-body">
+            <h3>Adicione as fontes como link</h3>
+            <p>No caderno, escolha a opção de adicionar uma fonte por link e insira os endereços abaixo. Você pode copiar a lista inteira ou abrir cada fonte.</p>
+            <div class="copy-panel">
+              <div class="copy-top"><span>6 fontes · Caderno 01</span><button class="copy-button" type="button" data-copy="links-c1">Copiar links</button></div>
+              <ul class="source-list" id="links-c1">
+                <li><a href="https://www.therundown.ai/" target="_blank" rel="noopener noreferrer">https://www.therundown.ai/</a></li>
+                <li><a href="https://www.theneurondaily.com/" target="_blank" rel="noopener noreferrer">https://www.theneurondaily.com/</a></li>
+                <li><a href="https://www.futurepedia.io/" target="_blank" rel="noopener noreferrer">https://www.futurepedia.io/</a></li>
+                <li><a href="https://www.producthunt.com/" target="_blank" rel="noopener noreferrer">https://www.producthunt.com/</a></li>
+                <li><a href="https://arena.ai/leaderboard" target="_blank" rel="noopener noreferrer">https://arena.ai/leaderboard</a></li>
+                <li><a href="https://artificialanalysis.ai/" target="_blank" rel="noopener noreferrer">https://artificialanalysis.ai/</a></li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="step" data-step="c1-prompt">
+          <button class="check" type="button" aria-label="Marcar personalização do caderno 1 como concluída" aria-pressed="false"><span class="step-mark">2</span><span class="done-mark">✓</span></button>
+          <div class="step-body">
+            <h3>Personalize o caderno</h3>
+            <p>Configure o notebook e adicione o prompt abaixo à personalização.</p>
+            <div class="copy-panel">
+              <div class="copy-top"><span>Prompt de personalização · Caderno 01</span><button class="copy-button" type="button" data-copy="prompt-c1">Copiar prompt</button></div>
+              <pre id="prompt-c1">Você vai atuar como um Assistente Especialista em Inovação e Tecnologias Educacionais do Senac Araraquara, especializado em indicar a ferramenta certa para cada etapa de um projeto educacional ou administrativo. Você tem acesso às fontes carregadas neste caderno, que reúnem notícias, lançamentos e comparativos de ferramentas de inteligência artificial.
+
+Toda indicação deve:
+1) Indicar ferramentas específicas que resolvam o problema que eu descrever.
+2) Apontar as principais mudanças ou lançamentos recentes da indústria relevantes para o meu projeto.
+3) Indicar o nível de complexidade de uso (iniciante, intermediário, avançado);
+4) Informar o idioma de uso;
+5) Priorizar recursos gratuitos e acessíveis.
+6) Descreva um fluxo de trabalho simples, com as etapas de utilização.
+
+Desejável:
+- Exemplos de uso.
+- Transversalidade de tópicos.
+
+Proibições:
+- É proibido inventar ferramentas inexistentes.</pre>
+            </div>
+          </div>
+        </article>
+
+        <article class="step" data-step="c1-teste">
+          <button class="check" type="button" aria-label="Marcar teste do caderno 1 como concluído" aria-pressed="false"><span class="step-mark">3</span><span class="done-mark">✓</span></button>
+          <div class="step-body">
+            <h3>Escolha um exemplo e teste</h3>
+            <p>Use a trilha que mais se aproxima da sua atuação. Substitua os campos entre colchetes pelas informações da sua demanda.</p>
+            <div class="tabs" data-tabs>
+              <div class="tab-list" role="tablist" aria-label="Exemplos do Caderno 01">
+                <button class="tab-button" type="button" role="tab" aria-selected="true" aria-controls="c1-educacao" id="tab-c1-educacao">Contexto educacional</button>
+                <button class="tab-button" type="button" role="tab" aria-selected="false" aria-controls="c1-adm" id="tab-c1-adm">Contexto administrativo</button>
+              </div>
+              <div class="copy-panel tab-panel active" role="tabpanel" id="c1-educacao" aria-labelledby="tab-c1-educacao">
+                <div class="copy-top"><span>Exemplo de uso 01 · Educação</span><button class="copy-button" type="button" data-copy="exemplo-c1-educacao">Copiar exemplo</button></div>
+                <pre id="exemplo-c1-educacao">Estou desenvolvendo [descreva a aula, atividade, projeto ou material pedagógico] para [informe o curso, componente curricular, turma ou público], com o objetivo de proporcionar uma aprendizagem prática, significativa e que possa ser aplicada pelos estudantes.
+
+Minhas restrições:
+Modalidade da atividade: [presencial / remota / híbrida]
+Recursos disponíveis: [computadores / celulares / projetor / laboratório / internet limitada]
+Perfil dos estudantes: [descreva brevemente a turma]
+
+Com base nas fontes carregadas, elabore uma recomendação dividida em:
+• Planejamento da aula e pesquisa de conteúdo
+• Criação de materiais didáticos, imagens, vídeos ou apresentações
+• Desenvolvimento de atividades práticas e interativas
+• Avaliação da aprendizagem e acompanhamento dos estudantes
+
+Para cada categoria:
+Indique a ferramenta mais adequada.
+Explique por que ela atende às minhas restrições e ao perfil da turma.
+Apresente um exemplo prático de utilização na aula.
+Descreva um fluxo de trabalho simples, desde a preparação até a aplicação.
+Explique como utilizá-la sem substituir a autoria, a intencionalidade pedagógica e a mediação do professor.
+Aponte cuidados relacionados à privacidade, aos direitos autorais, à acessibilidade e ao uso responsável da inteligência artificial.
+Ao final, proponha uma combinação de ferramentas que mantenha a qualidade pedagógica, priorizando soluções simples, acessíveis e que possam ser replicadas em outras aulas.</pre>
+              </div>
+              <div class="copy-panel tab-panel" role="tabpanel" id="c1-adm" aria-labelledby="tab-c1-adm" hidden>
+                <div class="copy-top"><span>Exemplo de uso 02 · Administrativo</span><button class="copy-button" type="button" data-copy="exemplo-c1-adm">Copiar exemplo</button></div>
+                <pre id="exemplo-c1-adm">Estou desenvolvendo [descreva a atividade, demanda ou projeto administrativo], com o objetivo de organizar processos, reduzir tarefas repetitivas e melhorar a qualidade e a agilidade das entregas.
+
+Minhas restrições:
+Ambiente de trabalho: [presencial / remoto / híbrido]
+Ferramentas já utilizadas pela organização: [Microsoft 365 / Google Workspace / outras]
+
+Com base nas fontes carregadas, elabore uma recomendação dividida em:
+• Planejamento e organização de tarefas
+• Produção e revisão de documentos, planilhas e apresentações
+• Comunicação, registro e acompanhamento de demandas
+• Automação de tarefas repetitivas
+
+Para cada categoria:
+Indique a ferramenta mais adequada.
+Explique por que ela atende às minhas restrições.
+Apresente um exemplo prático de aplicação na rotina administrativa.
+Descreva um fluxo de trabalho simples, com as etapas de utilização.
+Explique como ela pode aumentar a produtividade sem comprometer a qualidade, a segurança e a confidencialidade das informações.
+Ao final, organize as ferramentas em uma sequência de implementação, começando pelas soluções mais simples e de maior impacto para a rotina administrativa.</pre>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="notebook alt reveal" id="caderno-2" data-notebook aria-labelledby="caderno2-title">
+      <header class="notebook-head">
+        <div class="notebook-number" aria-hidden="true">02</div>
+        <div>
+          <h2 id="caderno2-title">Engenheiro de prompts</h2>
+          <p>Um caderno que consulta guias e documentações antes de estruturar prompts, sem inventar parâmetros que não estejam nas fontes.</p>
+        </div>
+        <span class="complete-badge">Caderno concluído ✓</span>
+      </header>
+
+      <div class="steps">
+        <article class="step" data-step="c2-fontes">
+          <button class="check" type="button" aria-label="Marcar fontes do caderno 2 como concluídas" aria-pressed="false"><span class="step-mark">1</span><span class="done-mark">✓</span></button>
+          <div class="step-body">
+            <h3>Adicione as fontes como link</h3>
+            <p>Inclua os guias e documentações abaixo como fontes do novo caderno.</p>
+            <div class="copy-panel orange">
+              <div class="copy-top"><span>8 fontes · Caderno 02</span><button class="copy-button" type="button" data-copy="links-c2">Copiar links</button></div>
+              <ul class="source-list" id="links-c2">
+                <li><a href="https://www.promptingguide.ai/" target="_blank" rel="noopener noreferrer">https://www.promptingguide.ai/</a></li>
+                <li><a href="https://chat-deep.ai/guide/deepseek-prompt/" target="_blank" rel="noopener noreferrer">https://chat-deep.ai/guide/deepseek-prompt/</a></li>
+                <li><a href="https://www.kimi.com/en-cn/help/new-user-guide/what-is-prompt" target="_blank" rel="noopener noreferrer">https://www.kimi.com/en-cn/help/new-user-guide/what-is-prompt</a></li>
+                <li><a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview" target="_blank" rel="noopener noreferrer">https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview</a></li>
+                <li><a href="https://services.google.com/fh/files/misc/workspace_with_gemini_prompting_guide.pdf" target="_blank" rel="noopener noreferrer">https://services.google.com/fh/files/misc/workspace_with_gemini_prompting_guide.pdf</a></li>
+                <li><a href="https://cloud.google.com/discover/what-is-prompt-engineering" target="_blank" rel="noopener noreferrer">https://cloud.google.com/discover/what-is-prompt-engineering</a></li>
+                <li><a href="https://academy.openai.com/public/clubs/work-users-ynjqu/resources/prompting" target="_blank" rel="noopener noreferrer">https://academy.openai.com/public/clubs/work-users-ynjqu/resources/prompting</a></li>
+                <li><a href="https://ai.meta.com/learn/ai-basics/how-to-write-effective-ai-prompts-tips-and-examples/" target="_blank" rel="noopener noreferrer">https://ai.meta.com/learn/ai-basics/how-to-write-effective-ai-prompts-tips-and-examples/</a></li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="step" data-step="c2-prompt">
+          <button class="check" type="button" aria-label="Marcar personalização do caderno 2 como concluída" aria-pressed="false"><span class="step-mark">2</span><span class="done-mark">✓</span></button>
+          <div class="step-body">
+            <h3>Personalize o caderno</h3>
+            <p>Configure o notebook e adicione o prompt abaixo à personalização.</p>
+            <div class="copy-panel orange">
+              <div class="copy-top"><span>Prompt de personalização · Caderno 02</span><button class="copy-button" type="button" data-copy="prompt-c2">Copiar prompt</button></div>
+              <pre id="prompt-c2">Você vai atuar como engenheiro de prompts do Senac Araraquara, especializado em interpretar manuais e documentações oficiais de ferramentas de IA. As fontes deste caderno são a documentação técnica oficial dessas ferramentas.
+
+Toda vez que eu pedir um prompt:
+- Consulte primeiro a documentação carregada.
+- Use somente parâmetros, tags e sintaxe que realmente existam nas fontes; nunca invente um comando não documentado.
+- Se uma informação não estiver nas fontes, me avise em vez de chutar.</pre>
+            </div>
+            <p class="tip">A última regra é a cerquinha central deste caderno: quando a informação não estiver nas fontes, o assistente deve admitir o limite em vez de completar a lacuna.</p>
+          </div>
+        </article>
+
+        <article class="step" data-step="c2-teste">
+          <button class="check" type="button" aria-label="Marcar teste do caderno 2 como concluído" aria-pressed="false"><span class="step-mark">3</span><span class="done-mark">✓</span></button>
+          <div class="step-body">
+            <h3>Escolha uma cena e teste</h3>
+            <p>Envie um dos exemplos ao caderno e observe como ele usa as fontes para estruturar o prompt.</p>
+            <div class="tabs" data-tabs>
+              <div class="tab-list" role="tablist" aria-label="Exemplos do Caderno 02">
+                <button class="tab-button" type="button" role="tab" aria-selected="true" aria-controls="c2-macro" id="tab-c2-macro">Cena macro</button>
+                <button class="tab-button" type="button" role="tab" aria-selected="false" aria-controls="c2-cidade" id="tab-c2-cidade">Cidade futurista</button>
+              </div>
+              <div class="copy-panel orange tab-panel active" role="tabpanel" id="c2-macro" aria-labelledby="tab-c2-macro">
+                <div class="copy-top"><span>Exemplo de uso 01 · Cena macro</span><button class="copy-button" type="button" data-copy="exemplo-c2-macro">Copiar exemplo</button></div>
+                <pre id="exemplo-c2-macro">Crie um prompt para uma cena macro de uma gota d'água caindo sobre uma superfície metálica, capturando o exato instante do impacto, com reflexo nítido e fundo completamente desfocado.</pre>
+              </div>
+              <div class="copy-panel orange tab-panel" role="tabpanel" id="c2-cidade" aria-labelledby="tab-c2-cidade" hidden>
+                <div class="copy-top"><span>Exemplo de uso 02 · Cidade futurista</span><button class="copy-button" type="button" data-copy="exemplo-c2-cidade">Copiar exemplo</button></div>
+                <pre id="exemplo-c2-cidade">Preciso de um prompt para uma tomada aérea cinematográfica sobrevoando uma cidade futurista à noite, sob chuva intensa, com letreiros holográficos refletindo nas poças d'água e veículos voadores cruzando o quadro.
+Deixe espaço para liberdade criativa na composição final.</pre>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="challenge reveal" id="desafio" aria-labelledby="desafio-title">
+      <span class="challenge-label">Desafio final</span>
+      <h2 id="desafio-title">Agora, a sua solução</h2>
+      <p>Você montou os dois cadernos seguindo um passo a passo. O desafio é sair da receita: construa, na sua conta, um terceiro caderno que resolva uma dor real da <strong>sua</strong> área de atuação. Sem modelo pronto. A intenção é sua.</p>
+      <div class="challenge-grid">
+        <article class="challenge-card">
+          <div class="n">01</div>
+          <h3>A dor</h3>
+          <p>Que tarefa da sua rotina você gostaria que uma cerquinha ajudasse a resolver?</p>
+        </article>
+        <article class="challenge-card">
+          <div class="n">02</div>
+          <h3>As fontes</h3>
+          <p>Que materiais o caderno precisa “conhecer”? Documentos da unidade, plano de curso, referências, links.</p>
+        </article>
+        <article class="challenge-card">
+          <div class="n">03</div>
+          <h3>O papel</h3>
+          <p>Escreva o prompt de sistema: o que ele faz, o que <strong>não</strong> pode fazer, e o que avisa quando não souber.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>O processo importa.</strong> Use a IA para organizar o trabalho, mas leve para o Plano aquilo que a equipe realmente investigou, testou e aprendeu.</p>
+    <button class="reset-button" id="resetProgress" type="button">Reiniciar progresso do laboratório</button>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">Conteúdo copiado ✓</div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var storageKey = "senac_plano_empreendedor_2026_v1";
+      var memoryState = {};
+      var storage = null;
+      try {
+        var testKey = "__senac_test__";
+        localStorage.setItem(testKey, "1");
+        localStorage.removeItem(testKey);
+        storage = localStorage;
+      } catch (error) {
+        storage = null;
+      }
+
+      function loadState() {
+        if (!storage) return memoryState;
+        try { return JSON.parse(storage.getItem(storageKey)) || {}; }
+        catch (error) { return {}; }
+      }
+
+      function saveState(state) {
+        memoryState = state;
+        if (!storage) return;
+        try { storage.setItem(storageKey, JSON.stringify(state)); }
+        catch (error) { /* O progresso continua nesta sessão. */ }
+      }
+
+      var state = loadState();
+      var steps = Array.prototype.slice.call(document.querySelectorAll("#conteudo [data-step]"));
+      var progressBar = document.getElementById("progressBar");
+      var score = document.getElementById("score");
+
+      function refreshProgress() {
+        var done = 0;
+        steps.forEach(function (step) {
+          var active = Boolean(state[step.getAttribute("data-step")]);
+          var button = step.querySelector(".check");
+          step.classList.toggle("done", active);
+          button.setAttribute("aria-pressed", active ? "true" : "false");
+          if (active) done += 1;
+        });
+        var percent = steps.length ? Math.round((done / steps.length) * 100) : 0;
+        progressBar.style.width = percent + "%";
+        score.textContent = done + " de " + steps.length;
+        document.querySelectorAll("#conteudo [data-notebook]").forEach(function (notebook) {
+          var notebookSteps = notebook.querySelectorAll("[data-step]");
+          var notebookDone = notebook.querySelectorAll("[data-step].done");
+          notebook.classList.toggle("completed", notebookSteps.length === notebookDone.length);
+        });
+      }
+
+      steps.forEach(function (step) {
+        step.querySelector(".check").addEventListener("click", function () {
+          var id = step.getAttribute("data-step");
+          state[id] = !state[id];
+          saveState(state);
+          refreshProgress();
+        });
+      });
+
+      var toast = document.getElementById("toast");
+      var toastTimer;
+      function showToast(message) {
+        toast.textContent = message || "Conteúdo copiado ✓";
+        toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toast.classList.remove("show"); }, 1700);
+      }
+
+      function fallbackCopy(text, onSuccess) {
+        var area = document.createElement("textarea");
+        area.value = text;
+        area.setAttribute("readonly", "");
+        area.style.position = "fixed";
+        area.style.opacity = "0";
+        document.body.appendChild(area);
+        area.select();
+        try { document.execCommand("copy"); onSuccess(); }
+        catch (error) { showToast("Selecione e copie o texto manualmente"); }
+        document.body.removeChild(area);
+      }
+
+      function cleanCopyText(element) {
+        if (element.matches("ul")) {
+          return Array.prototype.map.call(element.querySelectorAll("a"), function (link) {
+            return link.textContent.trim();
+          }).join("\n");
+        }
+        return element.textContent.trim();
+      }
+
+      document.querySelectorAll("[data-copy]").forEach(function (button) {
+        button.addEventListener("click", function () {
+          var source = document.getElementById(button.getAttribute("data-copy"));
+          if (!source) return;
+          var text = cleanCopyText(source);
+          var original = button.textContent;
+          function success() {
+            button.classList.add("copied");
+            button.textContent = "Copiado ✓";
+            showToast("Conteúdo copiado ✓");
+            setTimeout(function () {
+              button.classList.remove("copied");
+              button.textContent = original;
+            }, 1600);
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(success).catch(function () { fallbackCopy(text, success); });
+          } else {
+            fallbackCopy(text, success);
+          }
+        });
+      });
+
+      document.querySelectorAll("[data-tabs]").forEach(function (tabs) {
+        var buttons = Array.prototype.slice.call(tabs.querySelectorAll('[role="tab"]'));
+        buttons.forEach(function (button) {
+          button.addEventListener("click", function () {
+            buttons.forEach(function (item) {
+              var selected = item === button;
+              item.setAttribute("aria-selected", selected ? "true" : "false");
+              item.tabIndex = selected ? 0 : -1;
+              var panel = document.getElementById(item.getAttribute("aria-controls"));
+              panel.classList.toggle("active", selected);
+              panel.hidden = !selected;
+            });
+          });
+          button.addEventListener("keydown", function (event) {
+            if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+            event.preventDefault();
+            var index = buttons.indexOf(button);
+            var direction = event.key === "ArrowRight" ? 1 : -1;
+            buttons[(index + direction + buttons.length) % buttons.length].click();
+            buttons[(index + direction + buttons.length) % buttons.length].focus();
+          });
+        });
+      });
+
+      document.getElementById("resetProgress").addEventListener("click", function () {
+        if (!window.confirm("Deseja apagar as marcações de progresso deste laboratório?")) return;
+        state = {};
+        saveState(state);
+        refreshProgress();
+        showToast("Progresso reiniciado");
+      });
+
+      var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var revealItems = document.querySelectorAll(".reveal");
+      if (reduceMotion || !("IntersectionObserver" in window)) {
+        revealItems.forEach(function (item) { item.classList.add("visible"); });
+      } else {
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold:0.08 });
+        revealItems.forEach(function (item) { observer.observe(item); });
+      }
+
+      refreshProgress();
+    }());
+  </script>
+</body>
+</html>
